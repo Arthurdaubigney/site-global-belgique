@@ -16,5 +16,9 @@ export const IMG = {
   tasse: { file: "tasse", w: 624, h: 441, alt: "Tasse et soucoupe de Sèvres au fond bleu céleste et putti en médaillon", title: "Porcelaine de Sèvres : tasse et soucoupe du XVIIIe siècle", ws: [600, 624], cut: true },
   candelabres: { file: "candelabres", w: 810, h: 1061, alt: "Paire de candélabres en bronze patiné, aigles et chaînettes, vers 1880", title: "Paire de candélabres en bronze patiné", ws: [600, 810], cut: true },
   secretaire: { file: "secretaire", w: 501, h: 1047, alt: "Cabinet sur piètement en acajou, XVIIIe siècle, galerie de laiton ajourée", title: "Cabinet sur piètement du XVIIIe siècle", ws: [501], cut: true },
+  fourrure: { file: "fourrure", w: 1200, h: 1584, alt: "Vieil homme à la toque de fourrure, peinture hollandaise du XVIIe siècle, vers 1655", title: "Fourrure ancienne : toque de fourrure dans un portrait hollandais du XVIIe siècle", ws: [600, 900, 1200] },
+  broche_noeud: { file: "broche-noeud", w: 580, h: 517, alt: "Broche ancienne en forme de nœud, émaux, perle et pierres, France", title: "Bijou ancien : broche nœud ornée d’émaux et d’une perle", ws: [580], cut: true },
+  camee_pendentif: { file: "camee-pendentif", w: 530, h: 741, alt: "Pendentif broche camée ancien, profil casqué en relief, monture ciselée, Italie, vers 1860", title: "Bijou ancien : pendentif broche camée du XIXe siècle", ws: [530], cut: true },
+  camee_coquille: { file: "camee-coquille", w: 594, h: 502, alt: "Broche camée ancienne sculptée dans un coquillage, char attelé, XIXe siècle", title: "Bijou ancien : broche camée sur coquillage", ws: [594], cut: true },
   vase: { file: "vase", w: 403, h: 778, alt: "Vase à oreilles en porcelaine, fond bleu de four et réserve peinte", title: "Vase en porcelaine ancienne à fond bleu", ws: [403], cut: true },
 } satisfies Record<string, Img>;

@@ -1,3 +1,4 @@
+import { CITIES } from './cities';
 import { BRAND, CONTACT, REGIONS, SITE_URL } from './site';
 
 const ORG_ID = `${SITE_URL}/#organisation`;
@@ -9,7 +10,7 @@ export function organisationSchema() {
     '@id': ORG_ID,
     name: BRAND.name,
     description:
-      'Estimation gratuite et rachat d’antiquités, tableaux, mobilier ancien, argenterie et horlogerie, à domicile dans toute la Belgique. Estimation et rachat lors d’une succession.',
+      'Estimation gratuite et rachat d’antiquités, tableaux, mobilier ancien, fourrures et bijoux anciens, à domicile dans toute la Belgique. Estimation et rachat lors d’une succession.',
     url: SITE_URL,
     logo: `${SITE_URL}/icon.svg`,
     image: `${SITE_URL}/og.jpg`,
@@ -18,6 +19,7 @@ export function organisationSchema() {
     areaServed: [
       { '@type': 'Country', name: 'Belgique', identifier: 'BE' },
       ...REGIONS.map((r) => ({ '@type': 'AdministrativeArea', name: r.nameLong })),
+      ...CITIES.map((c) => ({ '@type': 'City', name: c.name })),
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -27,6 +29,8 @@ export function organisationSchema() {
         'Estimation et rachat lors d’une succession',
         'Rachat de tableaux anciens et modernes',
         'Rachat de mobilier ancien',
+        'Estimation et rachat de manteaux de fourrure',
+        'Estimation et rachat de bijoux anciens et vintage',
         'Rachat d’argenterie et d’orfèvrerie',
         'Rachat d’horlogerie ancienne et de pièces de collection',
       ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, areaServed: 'BE' } })),
@@ -80,5 +84,21 @@ export function serviceSchema(name: string, description: string, path: string) {
     url: `${SITE_URL}${path}`,
     areaServed: { '@type': 'Country', name: 'Belgique', identifier: 'BE' },
     provider: { '@id': ORG_ID },
+  };
+}
+
+export function articleSchema(a: { title: string; description: string; path: string; date: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.date,
+    inLanguage: 'fr-BE',
+    mainEntityOfPage: `${SITE_URL}${a.path}`,
+    image: `${SITE_URL}/og.jpg`,
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
   };
 }

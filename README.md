@@ -27,12 +27,18 @@ On peut aussi passer `url` ou `formId` directement : `<TallyForm formId="wMxAbC"
 | Accueil | `/` | antiquaire Belgique, expertise, estimation, rachat |
 | Expertise et estimation | `/expertise-estimation/` | expertise objet d’art, estimation gratuite |
 | Rachat et succession | `/rachat-succession/` | rachat antiquités, estimation succession |
+| Fourrures | `/fourrures/` | rachat manteau de fourrure, estimation fourrure, vison, astrakan, vintage |
+| Bijoux anciens | `/bijoux-anciens/` | bijoux anciens, vintage, Art déco, broches, camées (sans mention de métal) |
 | Collections | `/collections/` | tableaux anciens, mobilier, argenterie, horlogerie, porcelaine |
+| Villes (carte + 25 pages) | `/estimation-antiquites/` et `/estimation-antiquites/<ville>/` | référencement local : « estimation … à Namur », etc. Données dans `lib/cities.ts` |
+| Guides (4 articles) | `/guides/` et `/guides/<slug>/` | longue traîne : vendre un manteau de fourrure, bijou ancien ou vintage, succession… Données dans `lib/guides.ts` |
 | Bruxelles / Wallonie / Flandre | `/bruxelles/` `/wallonie/` `/flandre/` | antiquaire par région et par grande ville |
 | La Maison | `/la-maison/` | confiance, méthode |
 | Contact | `/contact/` | formulaire Tally |
 
 SEO : un `<h1>` par page, `<title>` de 52 à 60 caractères, meta description de 144 à 155 caractères, données structurées Schema.org (`AntiqueStore`, `ProfessionalService`, `LocalBusiness`, `areaServed: BE`, `Service`, `FAQPage`, `BreadcrumbList`), `sitemap.xml`, `robots.txt`, canonicals, `lang="fr-BE"`.
+
+La carte (`components/BelgiumMap.tsx`) utilise le tracé Natural Earth (domaine public) généré dans `lib/belgium-map.ts`. Chaque point est un lien vers la page de la ville.
 
 ## Photographies
 

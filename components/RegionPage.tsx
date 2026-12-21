@@ -5,6 +5,8 @@ import JsonLd from './JsonLd';
 import PageHero from './PageHero';
 import Photo from './Photo';
 import { faqSchema, serviceSchema } from '@/lib/schema';
+import Link from 'next/link';
+import { citiesOf } from '@/lib/cities';
 import { CTA, REGIONS, type Img } from '@/lib/site';
 
 type Props = {
@@ -58,7 +60,14 @@ export default function RegionPage(p: Props) {
               </div>
             ))}
           </div>
-          <ul className="chips" style={{ marginTop: 'var(--s7)' }} aria-label="Autres villes où nous nous déplaçons">
+          <ul className="chips chips--links" style={{ marginTop: 'var(--s7)' }} aria-label="Pages par ville">
+            {citiesOf(p.slug).map((c) => (
+              <li key={c.slug}>
+                <Link href={`/estimation-antiquites/${c.slug}/`}>Estimation {c.where}</Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="chips" style={{ marginTop: 'var(--s5)' }} aria-label="Autres communes où nous nous déplaçons">
             {region.cities.map((c) => (
               <li key={c}>{c}</li>
             ))}

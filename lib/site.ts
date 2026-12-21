@@ -6,7 +6,7 @@ export const SITE_URL = (
 
 export const BRAND = {
   name: 'Maison Antiquaire',
-  tagline: 'Estimation et rachat d’antiquités à domicile dans toute la Belgique',
+  tagline: 'Estimation et rachat d’antiquités, fourrures et bijoux anciens à domicile dans toute la Belgique',
 };
 
 /** Coordonnées : renseignées dans Vercel (Settings → Environment Variables) ou ici. */
@@ -50,9 +50,17 @@ export const NAV = [
 /** Menu principal : les trois régions sont regroupées dans un seul point « Régions ». */
 export const NAV_MAIN = [
   { href: '/expertise-estimation/', label: 'Expertise' },
+  { href: '/fourrures/', label: 'Fourrures' },
+  { href: '/bijoux-anciens/', label: 'Bijoux anciens' },
   { href: '/rachat-succession/', label: 'Rachat & succession' },
-  { href: '/collections/', label: 'Collections' },
   { href: '/la-maison/', label: 'La Maison' },
+];
+
+/** Liens secondaires (pied de page). */
+export const NAV_MORE = [
+  { href: '/collections/', label: 'Collections' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/estimation-antiquites/', label: 'Carte des villes' },
 ];
 
 export type Region = {

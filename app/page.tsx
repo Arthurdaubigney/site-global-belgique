@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import BelgiumMap, { CityLinks } from '@/components/BelgiumMap';
 import Button from '@/components/Button';
 import CtaBand from '@/components/CtaBand';
 import Faq, { type FaqItem } from '@/components/Faq';
@@ -11,9 +12,9 @@ import { faqSchema } from '@/lib/schema';
 import { CTA, REGIONS, pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Estimation et rachat d’antiquités à domicile en Belgique',
+  title: 'Antiquités, fourrures, bijoux anciens : estimation en Belgique',
   description:
-    'Estimation gratuite et rachat d’antiquités, tableaux, mobilier ancien, argenterie et horlogerie. Nous nous déplaçons à domicile dans toute la Belgique.',
+    'Estimation gratuite et sans engagement, rachat d’antiquités, tableaux, fourrures et bijoux anciens. Nous nous déplaçons à domicile dans toute la Belgique.',
   path: '/',
 });
 
@@ -47,12 +48,16 @@ const FAQ: FaqItem[] = [
     a: 'Nous estimons les objets d’art, le mobilier et les tableaux, puis nous pouvons vous faire une offre de rachat pour tout ou partie. Le partage de la succession entre héritiers relève du notaire.',
   },
   {
+    q: 'Rachetez-vous les manteaux de fourrure et les bijoux anciens ?',
+    a: 'Oui. Nous estimons gratuitement les manteaux de fourrure, les bijoux anciens, vintage ou de créateur, et pouvons vous proposer un rachat. Nous nous déplaçons à domicile dans toute la Belgique.',
+  },
+  {
     q: 'Comment êtes-vous payé en cas de rachat ?',
     a: 'Le paiement se fait par virement bancaire uniquement. Nous ne payons jamais en espèces.',
   },
   {
     q: 'Quels objets estimez-vous ?',
-    a: 'Tableaux anciens et modernes, mobilier ancien, argenterie, horlogerie, porcelaines, bronzes, livres rares et pièces de collection. Envoyez-nous une photographie : nous vous disons si la pièce nous intéresse.',
+    a: 'Tableaux anciens et modernes, mobilier ancien, manteaux de fourrure, bijoux anciens et vintage, argenterie, horlogerie, porcelaines, bronzes, livres rares et pièces de collection. Envoyez-nous une photographie : nous vous disons si la pièce nous intéresse.',
   },
 ];
 
@@ -66,8 +71,8 @@ export default function Home() {
             Estimation et rachat d’antiquités <em>à domicile</em> dans toute la Belgique
           </h1>
           <p className="lede">
-            Tableaux, mobilier ancien, argenterie, horlogerie, pièces de collection. Estimation gratuite et sans
-            engagement : nous venons chez vous.
+            Tableaux, mobilier ancien, manteaux de fourrure, bijoux anciens, horlogerie, pièces de collection.
+            Estimation gratuite et sans engagement : nous venons chez vous.
           </p>
           <div className="actions">
             <Button href="#demande">{CTA.primary}</Button>
@@ -98,6 +103,32 @@ export default function Home() {
       <section className="section statement-sec" aria-label="Notre démarche">
         <div className="wrap">
           <WordHighlight text="Nous nous déplaçons à domicile dans toute la Belgique, de Knokke-Le Zoute à Arlon, de Bruxelles à Liège, pour estimer et racheter vos objets d’art." />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="specialites-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="specialites-title">Fourrures et bijoux anciens : deux de nos spécialités</h2>
+          </div>
+          <div className="grid grid--2">
+            <Link href="/fourrures/" className="card">
+              <Photo img={IMG.fourrure} ratio="1.3333" sizes={SIZES.card} />
+              <div className="card__body">
+                <h3>Manteaux de fourrure</h3>
+                <p>Vison, astrakan, renard, étoles et fourrures vintage : estimation gratuite et rachat à domicile.</p>
+                <span className="card__more">Estimer une fourrure</span>
+              </div>
+            </Link>
+            <Link href="/bijoux-anciens/" className="card">
+              <Photo img={IMG.camee_pendentif} ratio="1.3333" sizes={SIZES.card} />
+              <div className="card__body">
+                <h3>Bijoux anciens et vintage</h3>
+                <p>Broches, camées, parures, bijoux Art déco ou de créateur : nous les examinons chez vous.</p>
+                <span className="card__more">Estimer un bijou</span>
+              </div>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -165,8 +196,11 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="regions-title">Nous nous déplaçons à domicile dans toute la Belgique</h2>
+            <p className="lede">Cliquez sur une ville de la carte pour voir où nous intervenons.</p>
           </div>
-          <div className="regions">
+          <BelgiumMap />
+          <CityLinks className="cities-home" />
+          <div className="regions" style={{ marginTop: 'var(--s8)' }}>
             {REGIONS.map((r) => (
               <Link key={r.slug} href={`/${r.slug}/`} className="region">
                 <h3>{r.name}</h3>

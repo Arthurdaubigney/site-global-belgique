@@ -10,14 +10,40 @@ import { CTA, pageMetadata } from '@/lib/site';
 const PATH = '/collections/';
 
 export const metadata = pageMetadata({
-  title: 'Tableaux, mobilier, argenterie, horlogerie : estimation',
+  title: 'Tableaux, mobilier, fourrures, bijoux anciens : estimation',
   description:
-    'Estimation et rachat de tableaux anciens, mobilier ancien, argenterie, horlogerie, porcelaines et pièces de collection, à domicile en Belgique.',
+    'Estimation et rachat de tableaux, mobilier ancien, fourrures, bijoux anciens, argenterie, horlogerie et pièces de collection, à domicile en Belgique.',
   path: PATH,
   image: '/img/tableaux-1200.jpg',
 });
 
 const SECTIONS = [
+  {
+    id: 'fourrures',
+    kicker: 'Fourrures',
+    title: 'Manteaux de fourrure, étoles et fourrures vintage',
+    img: IMG.fourrure,
+    ratio: '4/5',
+    text: [
+      'Vison, astrakan, renard, loutre, martre : manteaux, vestes, étoles, cols et manchons, anciens ou vintage.',
+      'Nous examinons le type de fourrure, la souplesse du cuir, la doublure et la griffe du fourreur ou du créateur.',
+    ],
+    points: ['Manteaux de vison et d’astrakan', 'Étoles, cols, manchons et toques', 'Fourrures de succession'],
+    more: { href: '/fourrures/', label: 'Estimation de fourrures' },
+  },
+  {
+    id: 'bijoux',
+    kicker: 'Bijoux anciens',
+    title: 'Bijoux anciens, vintage et de créateur',
+    img: IMG.camee_pendentif,
+    ratio: '1/1',
+    text: [
+      'Broches, camées, parures, colliers de perles, bagues, bracelets, bijoux Art nouveau et Art déco, bijoux vintage signés.',
+      'Nous regardons le style, la signature, les pierres, perles ou émaux, l’état et l’écrin d’origine.',
+    ],
+    points: ['Broches et camées anciens', 'Bijoux Art nouveau et Art déco', 'Bijoux vintage de créateur'],
+    more: { href: '/bijoux-anciens/', label: 'Estimation de bijoux anciens' },
+  },
   {
     id: 'tableaux',
     kicker: 'Tableaux',
@@ -96,8 +122,8 @@ export default function Page() {
   return (
     <>
       <PageHero
-        title={<>Tableaux, mobilier, argenterie, horlogerie&nbsp;: <em>ce que nous estimons</em></>}
-        lede="Six familles d’objets que nous estimons et rachetons. Nous nous déplaçons à domicile dans toute la Belgique."
+        title={<>Tableaux, mobilier, fourrures, bijoux anciens&nbsp;: <em>ce que nous estimons</em></>}
+        lede="Huit familles d’objets que nous estimons et rachetons. Nous nous déplaçons à domicile dans toute la Belgique."
         crumbs={[{ name: 'Collections', path: PATH }]}
       />
       {SECTIONS.map((s, i) => (
@@ -122,8 +148,8 @@ export default function Page() {
                 ))}
               </ul>
               <div className="actions">
-                <Button href={CTA.href} variant="line">
-                  Faire estimer une pièce
+                <Button href={s.more?.href ?? CTA.href} variant="line">
+                  {s.more?.label ?? 'Faire estimer une pièce'}
                 </Button>
               </div>
             </div>
@@ -133,8 +159,8 @@ export default function Page() {
       <CtaBand />
       <JsonLd
         data={serviceSchema(
-          'Expertise de tableaux, mobilier, argenterie et horlogerie anciens',
-          'Six domaines d’expertise : tableaux, mobilier, argenterie, horlogerie, porcelaines et pièces de collection.',
+          'Expertise de tableaux, mobilier, fourrures, bijoux anciens et horlogerie',
+          'Huit domaines d’expertise : tableaux, mobilier, fourrures, bijoux anciens, argenterie, horlogerie, porcelaines et pièces de collection.',
           PATH,
         )}
       />

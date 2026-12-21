@@ -1157,3 +1157,110 @@ a.region:hover {
     display: none;
   }
 }
+
+/* ---------- Carte de la Belgique ---------- */
+.bmap {
+  background: radial-gradient(ellipse at 50% 40%, #3a2a2a 0%, #1d1414 100%);
+  padding: var(--s6);
+  max-width: 760px;
+  margin-inline: auto;
+}
+.bmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bmap__land {
+  stroke: var(--brass-2);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.bmap__city {
+  cursor: pointer;
+  outline: none;
+}
+.bmap__halo {
+  fill: rgba(201, 162, 87, 0.28);
+  transition: fill var(--t) var(--ease), transform var(--t) var(--ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bmap__dot {
+  fill: var(--brass-2);
+}
+.bmap__label {
+  fill: var(--on-dark);
+  font-size: 23px;
+  font-weight: 500;
+  font-family: var(--font-sans, inherit);
+  paint-order: stroke;
+  stroke: #1d1414;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.bmap__city:hover .bmap__halo,
+.bmap__city:focus-visible .bmap__halo {
+  fill: rgba(201, 162, 87, 0.55);
+  transform: scale(1.35);
+}
+.bmap__city:hover .bmap__label,
+.bmap__city:focus-visible .bmap__label {
+  fill: var(--brass-2);
+}
+.chips--links li {
+  padding: 0;
+}
+.chips--links a {
+  display: block;
+  padding: var(--s1) var(--s3);
+  text-decoration: none;
+}
+.chips--links li:hover {
+  border-color: var(--brass);
+}
+@media (max-width: 640px) {
+  .bmap {
+    padding: var(--s3);
+  }
+  .bmap__label {
+    font-size: 34px;
+    stroke-width: 6px;
+  }
+  .bmap__city--minor .bmap__label {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bmap__halo {
+    transition: none;
+  }
+}
+
+/* ---------- Articles / guides ---------- */
+.article {
+  max-width: 760px;
+  display: grid;
+  gap: var(--s8);
+}
+.article section {
+  display: grid;
+  gap: var(--s4);
+}
+.spec-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s5);
+}
+.spec-types li {
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  background: var(--paper, #fff);
+}
+.spec-types h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--s2);
+}
+.spec-types p {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}

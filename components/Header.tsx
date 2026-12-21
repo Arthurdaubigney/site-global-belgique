@@ -10,7 +10,8 @@ export default function Header() {
   const [sub, setSub] = useState(false);
   const path = usePathname();
   const subRef = useRef<HTMLLIElement>(null);
-  const regionActive = REGIONS.some((r) => path === `/${r.slug}/`);
+  const regionActive =
+    REGIONS.some((r) => path === `/${r.slug}/`) || !!path?.startsWith('/estimation-antiquites/');
 
   useEffect(() => {
     setOpen(false);
@@ -58,7 +59,7 @@ export default function Header() {
 
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Navigation principale" id="menu">
           <ul>
-            {NAV_MAIN.slice(0, 3).map((n) => (
+            {NAV_MAIN.slice(0, 4).map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="ulink" aria-current={path === n.href ? 'page' : undefined}>
                   {n.label}
@@ -90,15 +91,20 @@ export default function Header() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/estimation-antiquites/" className="ulink">
+                    Toutes les villes
+                  </Link>
+                </li>
               </ul>
             </li>
             <li>
               <Link
-                href={NAV_MAIN[3].href}
+                href={NAV_MAIN[4].href}
                 className="ulink"
-                aria-current={path === NAV_MAIN[3].href ? 'page' : undefined}
+                aria-current={path === NAV_MAIN[4].href ? 'page' : undefined}
               >
-                {NAV_MAIN[3].label}
+                {NAV_MAIN[4].label}
               </Link>
             </li>
           </ul>
