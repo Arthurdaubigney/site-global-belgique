@@ -19,12 +19,15 @@ export const metadata = pageMetadata({
 });
 
 const DOMAINS = [
-  { img: IMG.tableaux, ratio: '1.3333', title: 'Tableaux anciens et modernes', text: 'Écoles flamande, hollandaise et belge, huiles, aquarelles, dessins.', href: '/collections/#tableaux' },
-  { img: IMG.mobilier, ratio: '1.3333', title: 'Mobilier ancien', text: 'Commodes, cabinets, bureaux et sièges du XVIIe au XIXe siècle.', href: '/collections/#mobilier' },
-  { img: IMG.argenterie, ratio: '1.3333', title: 'Argenterie et orfèvrerie', text: 'Services, couverts et pièces poinçonnées.', href: '/collections/#argenterie' },
-  { img: IMG.horlogerie, ratio: '0.8', title: 'Horlogerie ancienne', text: 'Pendules, cartels, horloges de parquet, montres de gousset.', href: '/collections/#horlogerie' },
-  { img: IMG.porcelaine, ratio: '0.8', title: 'Porcelaine et objets d’art', text: 'Sèvres, Meissen, faïences, bronzes, cristaux et verreries.', href: '/collections/#objets-d-art' },
-  { img: IMG.cabinet, ratio: '0.8', title: 'Pièces de collection', text: 'Cabinets de curiosités, tapisseries, livres rares.', href: '/collections/#collection' },
+  { img: IMG.tableaux, ratio: '1.1', title: 'Tableaux anciens et modernes', text: 'Écoles flamande, hollandaise et belge, huiles, aquarelles, dessins.', href: '/collections/#tableaux' },
+  { img: IMG.mobilier, ratio: '1.1', title: 'Mobilier ancien', text: 'Commodes, cabinets, bureaux et sièges du XVIIe au XIXe siècle.', href: '/collections/#mobilier' },
+  { img: IMG.fourrure, ratio: '1.1', title: 'Manteaux de fourrure', text: 'Vison, astrakan, renard, étoles et fourrures vintage.', href: '/fourrures/' },
+  { img: IMG.camee_pendentif, ratio: '1.1', title: 'Bijoux anciens et vintage', text: 'Broches, camées, parures, bijoux Art déco ou de créateur.', href: '/bijoux-anciens/' },
+  { img: IMG.argenterie, ratio: '1.1', title: 'Argenterie et orfèvrerie', text: 'Services, couverts et pièces poinçonnées.', href: '/collections/#argenterie' },
+  { img: IMG.horlogerie, ratio: '1.1', title: 'Horlogerie ancienne', text: 'Pendules, cartels, horloges de parquet, montres de gousset.', href: '/collections/#horlogerie' },
+  { img: IMG.porcelaine, ratio: '1.1', title: 'Porcelaine et cristal', text: 'Sèvres, Meissen, faïences, cristaux et verreries.', href: '/collections/#objets-d-art' },
+  { img: IMG.candelabres, ratio: '1.1', title: 'Bronzes et objets d’art', text: 'Bronzes d’édition, candélabres, sculptures, ivoires anciens.', href: '/collections/#objets-d-art' },
+  { img: IMG.cabinet, ratio: '1.1', title: 'Pièces de collection', text: 'Cabinets de curiosités, tapisseries, livres rares.', href: '/collections/#collection' },
 ];
 
 const STEPS = [
@@ -106,37 +109,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="specialites-title">
-        <div className="wrap">
-          <div className="sec-head">
-            <h2 id="specialites-title">Fourrures et bijoux anciens : deux de nos spécialités</h2>
-          </div>
-          <div className="grid grid--2">
-            <Link href="/fourrures/" className="card">
-              <Photo img={IMG.fourrure} ratio="1.3333" sizes={SIZES.card} />
-              <div className="card__body">
-                <h3>Manteaux de fourrure</h3>
-                <p>Vison, astrakan, renard, étoles et fourrures vintage : estimation gratuite et rachat à domicile.</p>
-                <span className="card__more">Estimer une fourrure</span>
-              </div>
-            </Link>
-            <Link href="/bijoux-anciens/" className="card">
-              <Photo img={IMG.camee_pendentif} ratio="1.3333" sizes={SIZES.card} />
-              <div className="card__body">
-                <h3>Bijoux anciens et vintage</h3>
-                <p>Broches, camées, parures, bijoux Art déco ou de créateur : nous les examinons chez vous.</p>
-                <span className="card__more">Estimer un bijou</span>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="section band--soft" aria-labelledby="domaines-title">
         <div className="wrap">
           <div className="sec-head">
             <h2 id="domaines-title">Ce que nous estimons et rachetons</h2>
-            <p className="lede">Six familles d’objets, avec une estimation qui s’appuie sur les ventes publiques et le marché de l’art.</p>
+            <p className="lede">Neuf familles d’objets, avec une estimation qui s’appuie sur les ventes publiques et le marché de l’art.</p>
           </div>
           <div className="grid grid--3">
             {DOMAINS.map((d) => (

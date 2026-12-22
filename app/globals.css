@@ -587,6 +587,8 @@ main {
 .card {
   display: grid;
   gap: var(--s4);
+  align-content: start;
+  grid-template-rows: auto 1fr;
   text-decoration: none;
   color: inherit;
   transition: transform var(--t) var(--ease);
@@ -597,6 +599,7 @@ a.card:hover {
 .card__body {
   display: grid;
   gap: var(--s2);
+  align-content: start;
 }
 .card__body p {
   color: var(--ink-2);
