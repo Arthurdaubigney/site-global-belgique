@@ -15,7 +15,7 @@ type Props = {
 };
 
 const FORM_ID = process.env.NEXT_PUBLIC_TALLY_FORM_ID || '';
-const FORM_URL = process.env.NEXT_PUBLIC_TALLY_URL || '';
+const FORM_URL = process.env.NEXT_PUBLIC_TALLY_URL || 'https://tally.so/r/bZOdk6';
 
 /** Transforme un lien de partage Tally (tally.so/r/ID) en lien d’intégration. */
 function embed(url: string) {
