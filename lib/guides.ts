@@ -146,7 +146,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
-      { href: '/expertise-estimation/', label: 'Notre démarche d’estimation' },
+      { href: '/collections/', label: 'Ce que nous estimons' },
       { href: '/estimation-antiquites/', label: 'Villes où nous nous déplaçons' },
     ],
   },

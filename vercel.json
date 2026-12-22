@@ -5,5 +5,17 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": false,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/expertise-estimation",
+      "destination": "/collections/",
+      "permanent": true
+    },
+    {
+      "source": "/expertise-estimation/",
+      "destination": "/collections/",
+      "permanent": true
+    }
+  ]
 }

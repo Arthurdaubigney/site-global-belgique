@@ -7,7 +7,6 @@ export const dynamic = 'force-static';
 
 const PAGES = [
   ['/', 1],
-  ['/expertise-estimation/', 0.9],
   ['/rachat-succession/', 0.9],
   ['/fourrures/', 0.9],
   ['/bijoux-anciens/', 0.9],

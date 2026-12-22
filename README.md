@@ -25,7 +25,6 @@ On peut aussi passer `url` ou `formId` directement : `<TallyForm formId="wMxAbC"
 | Page | URL | Rôle SEO |
 |---|---|---|
 | Accueil | `/` | antiquaire Belgique, expertise, estimation, rachat |
-| Expertise et estimation | `/expertise-estimation/` | expertise objet d’art, estimation gratuite |
 | Rachat et succession | `/rachat-succession/` | rachat antiquités, estimation succession |
 | Fourrures | `/fourrures/` | rachat manteau de fourrure, estimation fourrure, vison, astrakan, vintage |
 | Bijoux anciens | `/bijoux-anciens/` | bijoux anciens, vintage, Art déco, broches, camées (sans mention de métal) |

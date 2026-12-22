@@ -58,7 +58,7 @@ export default function Header() {
 
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Navigation principale" id="menu">
           <ul>
-            {NAV_MAIN.slice(0, 3).map((n) => (
+            {NAV_MAIN.slice(0, 2).map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="ulink" aria-current={path === n.href ? 'page' : undefined}>
                   {n.label}
@@ -94,8 +94,8 @@ export default function Header() {
               </ul>
             </li>
             <li>
-              <Link href={NAV_MAIN[3].href} className="ulink" aria-current={path === NAV_MAIN[3].href ? 'page' : undefined}>
-                {NAV_MAIN[3].label}
+              <Link href={NAV_MAIN[2].href} className="ulink" aria-current={path === NAV_MAIN[2].href ? 'page' : undefined}>
+                {NAV_MAIN[2].label}
               </Link>
             </li>
           </ul>

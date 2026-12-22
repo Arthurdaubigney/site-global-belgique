@@ -1,10 +1,11 @@
 import Button from '@/components/Button';
+import Faq, { type FaqItem } from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import Photo from '@/components/Photo';
 import { IMG } from '@/lib/images';
-import { serviceSchema } from '@/lib/schema';
+import { faqSchema, serviceSchema } from '@/lib/schema';
 import { CTA, pageMetadata } from '@/lib/site';
 
 const PATH = '/collections/';
@@ -16,6 +17,21 @@ export const metadata = pageMetadata({
   path: PATH,
   image: '/img/tableaux-1200.jpg',
 });
+
+const FAQ: FaqItem[] = [
+  {
+    q: 'Que faut-il envoyer pour une première estimation ?',
+    a: 'Quelques photographies nettes (vue d’ensemble, signature ou marque, détails, éventuels défauts), les dimensions approximatives et, si vous les avez, les factures ou souvenirs de provenance.',
+  },
+  {
+    q: 'L’estimation se fait-elle chez moi ?',
+    a: 'Oui. Nous nous déplaçons à domicile dans toute la Belgique pour examiner les objets sur place. Nous n’avons pas de boutique ni de bureau en Belgique.',
+  },
+  {
+    q: 'L’estimation m’engage-t-elle à vendre ?',
+    a: 'Non. L’estimation est gratuite et sans engagement. Vous décidez ensuite librement de vendre, de conserver l’objet ou de passer par une salle des ventes.',
+  },
+];
 
 const SECTIONS = [
   {
@@ -156,13 +172,32 @@ export default function Page() {
           </div>
         </section>
       ))}
+      <section className="section band--soft" aria-labelledby="demarche-title">
+        <div className="wrap split">
+          <div className="split__text">
+            <h2 id="demarche-title">Une estimation fondée sur l’objet</h2>
+            <div className="prose">
+              <p>
+                Chaque estimation gratuite repose sur l’identification de l’objet : auteur ou atelier, époque,
+                matériaux, signature ou marque, état de conservation et restaurations. Elle est confrontée aux
+                résultats récents des ventes publiques.
+              </p>
+              <p>
+                Si l’objet nous intéresse, nous pouvons aussi vous faire une offre de rachat, que vous êtes libre de
+                refuser.
+              </p>
+            </div>
+          </div>
+          <Faq items={FAQ} />
+        </div>
+      </section>
       <CtaBand />
       <JsonLd
-        data={serviceSchema(
+        data={[serviceSchema(
           'Expertise de tableaux, mobilier, fourrures, bijoux anciens et horlogerie',
           'Huit domaines d’expertise : tableaux, mobilier, fourrures, bijoux anciens, argenterie, horlogerie, porcelaines et pièces de collection.',
           PATH,
-        )}
+        ), faqSchema(FAQ)]}
       />
     </>
   );

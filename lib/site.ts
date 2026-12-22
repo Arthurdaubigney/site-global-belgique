@@ -38,7 +38,6 @@ export const CTA = {
 };
 
 export const NAV = [
-  { href: '/expertise-estimation/', label: 'Expertise' },
   { href: '/rachat-succession/', label: 'Rachat & succession' },
   { href: '/collections/', label: 'Collections' },
   { href: '/bruxelles/', label: 'Bruxelles' },
@@ -50,7 +49,6 @@ export const NAV = [
 /** Menu principal : les trois régions sont regroupées dans un seul point « Régions ». */
 /** Menu principal (les régions forment un sous-menu à part, dans le Header). */
 export const NAV_MAIN = [
-  { href: '/expertise-estimation/', label: 'Expertise' },
   { href: '/collections/', label: 'Collections' },
   { href: '/rachat-succession/', label: 'Rachat & succession' },
   { href: '/la-maison/', label: 'La Maison' },
