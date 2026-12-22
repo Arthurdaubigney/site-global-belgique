@@ -110,7 +110,7 @@ export const GUIDES: Guide[] = [
       },
       {
         h: 'Estimation et rachat, sans confusion',
-        p: ['Nous estimons les objets et pouvons vous proposer le rachat de tout ou partie. Le règlement de la succession et le partage entre héritiers relèvent du notaire : c’est à lui qu’il faut s’adresser pour ces questions juridiques. En cas de rachat, le paiement se fait par virement bancaire uniquement.'],
+        p: ['Nous estimons les objets et pouvons vous proposer le rachat de tout ou partie. Le règlement de la succession et le partage entre héritiers relèvent du notaire : c’est à lui qu’il faut s’adresser pour ces questions juridiques. En cas de rachat, le paiement se fait par virement bancaire.'],
       },
     ],
     related: [

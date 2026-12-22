@@ -38,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ ville: string
     { q: `Vous déplacez-vous ${c.where} ?`, a: `Oui, nous nous déplaçons à domicile ${c.where} et dans les communes voisines (${c.nearby.slice(0, 4).join(', ')}…), sur rendez-vous. Nous n’avons pas de boutique ni de bureau ${c.where} : nous venons chez vous.` },
     { q: `L’estimation ${c.where} est-elle gratuite ?`, a: 'Oui. L’estimation est gratuite et sans engagement. Vous restez libre de vendre, de passer par une salle des ventes ou de conserver vos objets.' },
     { q: `Que pouvez-vous estimer ${c.where} ?`, a: 'Tableaux anciens et modernes, mobilier ancien, manteaux de fourrure, bijoux anciens et vintage, argenterie, horlogerie, porcelaines et pièces de collection.' },
-    { q: 'Comment êtes-vous payé en cas de rachat ?', a: 'Le paiement se fait par virement bancaire uniquement, jamais en espèces.' },
+    { q: 'Comment êtes-vous payé en cas de rachat ?', a: 'Le paiement se fait par virement bancaire.' },
   ];
   return (
     <>

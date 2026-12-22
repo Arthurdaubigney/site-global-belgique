@@ -57,7 +57,7 @@ export default function Page() {
         { q: 'Comment faire estimer un manteau de fourrure ?', a: 'Envoyez-nous des photographies de face, de dos, de la doublure et de l’étiquette. Nous vous répondons avec une première estimation, puis nous pouvons nous déplacer à domicile.' },
         { q: 'Rachetez-vous les manteaux de fourrure d’une succession ?', a: 'Oui, nous estimons les fourrures avec les autres objets de la succession et pouvons proposer le rachat de tout ou partie. Le partage entre héritiers relève du notaire.' },
         { q: 'Comment conserver un manteau de fourrure avant de le vendre ?', a: 'Gardez-le dans un endroit frais, sec et aéré, sur un cintre large, dans une housse respirante, loin de la chaleur et de l’humidité. Évitez les sacs plastique.' },
-        { q: 'Comment êtes-vous payé en cas de rachat ?', a: 'Le paiement se fait par virement bancaire uniquement, jamais en espèces.' },
+        { q: 'Comment êtes-vous payé en cas de rachat ?', a: 'Le paiement se fait par virement bancaire.' },
       ]}
     />
   );

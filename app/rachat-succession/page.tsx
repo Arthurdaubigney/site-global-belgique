@@ -28,7 +28,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Comment êtes-vous payé lors d’un rachat ?',
-    a: 'Le paiement se fait par virement bancaire uniquement. Nous ne payons jamais en espèces.',
+    a: 'Le paiement se fait par virement bancaire.',
   },
   {
     q: 'Dois-je accepter votre offre ?',
@@ -75,7 +75,7 @@ export default function Page() {
             <ul className="checks">
               <li><b>Rachat de tableaux anciens</b>, de mobilier ancien, d’argenterie, d’horlogerie et de porcelaines.</li>
               <li><b>Estimation gratuite</b> à domicile, sans engagement de votre part.</li>
-              <li><b>Paiement par virement bancaire</b> uniquement, jamais en espèces.</li>
+              <li><b>Paiement par virement bancaire</b></li>
             </ul>
           </div>
         </div>

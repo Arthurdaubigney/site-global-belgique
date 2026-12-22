@@ -56,7 +56,7 @@ export default function Page() {
         { q: 'Faites-vous estimer des bijoux cassés ou dépareillés ?', a: 'Oui. Un bijou cassé, incomplet ou dépareillé peut encore présenter un intérêt. Faites-le examiner avant de le réparer ou de le jeter.' },
         { q: 'Comment faire estimer un bijou ancien ?', a: 'Envoyez quelques photographies nettes : le bijou entier, le fermoir, les marques et l’écrin. Nous vous répondons avec une première estimation gratuite, puis nous pouvons nous déplacer à domicile.' },
         { q: 'Rachetez-vous les bijoux d’une succession ?', a: 'Oui, nous estimons les bijoux avec les autres objets de la succession et pouvons proposer le rachat de tout ou partie. Le partage entre héritiers relève du notaire.' },
-        { q: 'Comment êtes-vous payé en cas de rachat ?', a: 'Le paiement se fait par virement bancaire uniquement, jamais en espèces.' },
+        { q: 'Comment êtes-vous payé en cas de rachat ?', a: 'Le paiement se fait par virement bancaire.' },
       ]}
     />
   );

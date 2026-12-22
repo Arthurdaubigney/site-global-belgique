@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
 const PRINCIPES = [
   { t: 'Gratuité', p: 'L’estimation est gratuite et sans engagement de votre part.' },
   { t: 'Liberté', p: 'Vous êtes libre d’accepter ou de refuser notre offre de rachat.' },
-  { t: 'Clarté', p: 'Une offre précise, un paiement par virement bancaire uniquement, jamais en espèces.' },
+  { t: 'Clarté', p: 'Une offre précise, un paiement par virement bancaire.' },
   { t: 'Discrétion', p: 'Vos informations et celles de votre famille ne servent qu’à traiter votre demande.' },
 ];
 

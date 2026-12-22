@@ -27,7 +27,7 @@ IMAGES = {
     "argenterie": (100726, "Service à thé et à café en argent massif avec bouilloire sur réchaud", "Argenterie ancienne : service à thé et à café en argent"),
     "horlogerie": (57819, "Cartel d’applique en bronze doré de style rocaille, mouvement à cadran émaillé", "Horlogerie ancienne : cartel en bronze doré"),
     "porcelaine": (108575, "Vase à tête d’éléphant en porcelaine de Sèvres, décor polychrome et dorures", "Porcelaine ancienne : vase de Sèvres à tête d’éléphant"),
-    "cabinet": (34116, "Cabinet d’ébène et d’ivoire, Augsbourg, vers 1640, à nombreux tiroirs et niche centrale", "Cabinet de collection en ébène et ivoire du XVIIe siècle"),
+    "cabinet": (34116, "Cabinet de collection en ébène, Augsbourg, vers 1640, à nombreux tiroirs et niche centrale", "Cabinet de collection en ébène du XVIIe siècle"),
     "horloge": (121363, "Horloge de parquet à caisse en acajou et cadran de laiton, XVIIIe siècle", "Horloge de parquet ancienne en acajou"),
     "nature-morte": (21682, "Nature morte hollandaise : table dressée, pichet d’étain, pain et citron pelé", "Tableau ancien : nature morte au citron"),
     "fleurs": (66042, "Trompe-l’œil : guirlande de fleurs devant un rideau de soie bleue, XVIIe siècle", "Tableau ancien : guirlande de fleurs en trompe-l’œil"),

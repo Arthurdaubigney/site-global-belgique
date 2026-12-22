@@ -26,7 +26,7 @@ const DOMAINS = [
   { img: IMG.argenterie, ratio: '1.1', title: 'Argenterie et orfèvrerie', text: 'Services, couverts et pièces poinçonnées.', href: '/collections/#argenterie' },
   { img: IMG.horlogerie, ratio: '1.1', title: 'Horlogerie ancienne', text: 'Pendules, cartels, horloges de parquet, montres de gousset.', href: '/collections/#horlogerie' },
   { img: IMG.porcelaine, ratio: '1.1', title: 'Porcelaine et cristal', text: 'Sèvres, Meissen, faïences, cristaux et verreries.', href: '/collections/#objets-d-art' },
-  { img: IMG.candelabres, ratio: '1.1', title: 'Bronzes et objets d’art', text: 'Bronzes d’édition, candélabres, sculptures, ivoires anciens.', href: '/collections/#objets-d-art' },
+  { img: IMG.candelabres, ratio: '1.1', title: 'Bronzes et objets d’art', text: 'Bronzes d’édition, candélabres, sculptures et objets d’art.', href: '/collections/#objets-d-art' },
   { img: IMG.cabinet, ratio: '1.1', title: 'Pièces de collection', text: 'Cabinets de curiosités, tapisseries, livres rares.', href: '/collections/#collection' },
 ];
 
@@ -56,7 +56,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Comment êtes-vous payé en cas de rachat ?',
-    a: 'Le paiement se fait par virement bancaire uniquement. Nous ne payons jamais en espèces.',
+    a: 'Le paiement se fait par virement bancaire.',
   },
   {
     q: 'Quels objets estimez-vous ?',
@@ -158,7 +158,7 @@ export default function Home() {
             <ul className="checks">
               <li>Estimation gratuite et sans engagement</li>
               <li>Offre de rachat pour tout ou partie des objets</li>
-              <li>Paiement par virement bancaire uniquement</li>
+              <li>Paiement par virement bancaire</li>
             </ul>
             <div className="actions">
               <Button href="/rachat-succession/" variant="line">

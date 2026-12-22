@@ -115,7 +115,7 @@ const SECTIONS = [
     img: IMG.porcelaine,
     ratio: '4/5',
     text: [
-      'Sèvres, Meissen, Delft, faïences, cristaux, verreries, bronzes d’édition, ivoires anciens et arts d’Asie.',
+      'Sèvres, Meissen, Delft, faïences, cristaux, verreries, bronzes d’édition et arts d’Asie.',
       'Nous recherchons la marque, la manufacture, la date et l’état, et signalons les réparations qui pèsent sur la valeur.',
     ],
     points: ['Porcelaines et faïences marquées', 'Bronzes d’édition et sculptures', 'Verreries, cristaux, émaux'],

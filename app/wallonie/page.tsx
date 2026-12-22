@@ -29,7 +29,7 @@ export default function Page() {
       faq={[
         { q: 'Avez-vous un bureau en Wallonie ?', a: 'Non. Nous n’avons ni boutique ni bureau en Belgique : nous nous déplaçons à domicile.' },
         { q: 'Vous déplacez-vous dans toute la Wallonie ?', a: 'Oui, dans les cinq provinces wallonnes : Brabant wallon, Hainaut, Liège, Luxembourg et Namur.' },
-        { q: 'Rachetez-vous des tableaux et du mobilier ?', a: 'Oui : tableaux anciens et modernes, mobilier ancien, argenterie, horlogerie et objets d’art. Le paiement se fait par virement bancaire uniquement.' },
+        { q: 'Rachetez-vous des tableaux et du mobilier ?', a: 'Oui : tableaux anciens et modernes, mobilier ancien, argenterie, horlogerie et objets d’art. Le paiement se fait par virement bancaire.' },
       ]}
     />
   );

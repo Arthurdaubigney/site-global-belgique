@@ -89,7 +89,7 @@ export default function SpecialtyPage(p: SpecialtyProps) {
             <h2 className="h3">Nous nous déplaçons chez vous, partout en Belgique</h2>
             <p className="prose">
               Pas de boutique ni de bureau en Belgique : nous venons à votre domicile, sur rendez-vous. L’estimation est
-              gratuite et sans engagement. En cas de rachat, le paiement se fait par virement bancaire uniquement.
+              gratuite et sans engagement. En cas de rachat, le paiement se fait par virement bancaire.
             </p>
             <CityLinks />
           </div>
