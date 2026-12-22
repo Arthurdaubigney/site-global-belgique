@@ -21,7 +21,7 @@ const FORM_URL = process.env.NEXT_PUBLIC_TALLY_URL || 'https://tally.so/r/bZOdk6
 function embed(url: string) {
   const m = url.match(/tally\.so\/(?:r|embed)\/([A-Za-z0-9]+)/);
   const base = m ? `https://tally.so/embed/${m[1]}` : url;
-  return `${base}${base.includes('?') ? '&' : '?'}alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+  return `${base}${base.includes('?') ? '&' : '?'}alignLeft=1&hideTitle=1&dynamicHeight=1`;
 }
 
 /**
@@ -40,7 +40,7 @@ export default function TallyForm({
   const src = url
     ? embed(url)
     : formId
-      ? `https://tally.so/embed/${encodeURIComponent(formId)}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`
+      ? `https://tally.so/embed/${encodeURIComponent(formId)}?alignLeft=1&hideTitle=1&dynamicHeight=1`
       : '';
 
   useEffect(() => {
@@ -63,11 +63,29 @@ export default function TallyForm({
     return () => io.disconnect();
   }, [src]);
 
+  // Le script officiel de Tally ajuste la hauteur de l'iframe (pas de barre de défilement interne).
+  useEffect(() => {
+    if (!visible || !src) return;
+    const w = window as unknown as { Tally?: { loadEmbeds: () => void } };
+    if (w.Tally) return w.Tally.loadEmbeds();
+    let sc = document.querySelector<HTMLScriptElement>('script[data-tally-embed]');
+    if (!sc) {
+      sc = document.createElement('script');
+      sc.src = 'https://tally.so/widgets/embed.js';
+      sc.async = true;
+      sc.dataset.tallyEmbed = '1';
+      document.body.appendChild(sc);
+    }
+    const run = () => w.Tally?.loadEmbeds();
+    sc.addEventListener('load', run);
+    return () => sc?.removeEventListener('load', run);
+  }, [visible, src]);
+
   return (
     <div className="tally" id={anchor} ref={box} style={{ minHeight }}>
       {src && visible ? (
         <iframe
-          src={src}
+          data-tally-src={src}
           title={title}
           loading="lazy"
           width="100%"
