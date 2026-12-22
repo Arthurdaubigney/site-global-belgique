@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { CONTACT, CTA, NAV_EXPERTISE, REGIONS } from '@/lib/site';
+import { CONTACT, CTA, NAV_MAIN, REGIONS } from '@/lib/site';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [sub, setSub] = useState<'expertise' | 'regions' | null>(null);
+  const [sub, setSub] = useState<'regions' | null>(null);
   const path = usePathname();
-  const expertiseActive = NAV_EXPERTISE.some((n) => path === n.href);
   const regionActive =
     REGIONS.some((r) => path === `/${r.slug}/`) || !!path?.startsWith('/estimation-antiquites/');
 
@@ -59,34 +58,13 @@ export default function Header() {
 
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Navigation principale" id="menu">
           <ul>
-            <li className={`has-sub ${sub === 'expertise' ? 'is-open' : ''}`}>
-              <button
-                type="button"
-                className={`ulink sub-btn ${expertiseActive ? 'is-current' : ''}`}
-                aria-expanded={sub === 'expertise'}
-                aria-controls="menu-expertise"
-                onClick={() => setSub((v) => (v === 'expertise' ? null : 'expertise'))}
-              >
-                Expertise
-                <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
-                  <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-              </button>
-              <ul className="sub" id="menu-expertise">
-                {NAV_EXPERTISE.map((n) => (
-                  <li key={n.href}>
-                    <Link href={n.href} className="ulink" aria-current={path === n.href ? 'page' : undefined}>
-                      {n.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-            <li>
-              <Link href="/rachat-succession/" className="ulink" aria-current={path === '/rachat-succession/' ? 'page' : undefined}>
-                Rachat &amp; succession
-              </Link>
-            </li>
+            {NAV_MAIN.slice(0, 3).map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="ulink" aria-current={path === n.href ? 'page' : undefined}>
+                  {n.label}
+                </Link>
+              </li>
+            ))}
             <li className={`has-sub ${sub === 'regions' ? 'is-open' : ''}`}>
               <button
                 type="button"
@@ -116,8 +94,8 @@ export default function Header() {
               </ul>
             </li>
             <li>
-              <Link href="/la-maison/" className="ulink" aria-current={path === '/la-maison/' ? 'page' : undefined}>
-                La Maison
+              <Link href={NAV_MAIN[3].href} className="ulink" aria-current={path === NAV_MAIN[3].href ? 'page' : undefined}>
+                {NAV_MAIN[3].label}
               </Link>
             </li>
           </ul>

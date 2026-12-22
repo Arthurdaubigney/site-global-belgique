@@ -43,7 +43,7 @@ export default function Page() {
           <h2>Crédits photographiques</h2>
           <p>
             Les photographies d’objets d’art proviennent de la collection en accès libre de l’Art Institute of Chicago
-            (domaine public, licence CC0). Elles illustrent des pièces comparables à celles que nous estimons et ne
+            (domaine public, licence CC0), à l’exception de la photographie du manteau de vison, issue de Wikimedia Commons (domaine public). Elles illustrent des pièces comparables à celles que nous estimons et ne
             sont pas des objets proposés à la vente.
           </p>
         </div>

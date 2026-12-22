@@ -18,7 +18,7 @@ UA = {"User-Agent": "maison-antiquaire-site/1.0"}
 FOCUS = {"tableaux": "50% 45%"}
 
 # Photographies détourées (objets) ; les autres restent des tableaux rectangulaires.
-CUT = {"hero", "mobilier", "argenterie", "horlogerie", "porcelaine", "cabinet", "horloge", "candelabres", "secretaire", "vase", "tasse", "broche-noeud", "camee-pendentif", "camee-coquille"}
+CUT = {"hero", "mobilier", "argenterie", "horlogerie", "porcelaine", "cabinet", "horloge", "candelabres", "secretaire", "vase", "tasse", "fourrure", "broche-noeud", "camee-pendentif", "camee-coquille"}
 
 IMAGES = {
     "hero": (156442, "Coffre de style Boulle en écaille et marqueterie de laiton, bronzes dorés, XVIIIe siècle", "Coffre Boulle aux bronzes dorés : un objet d’art typique de nos expertises"),
@@ -35,7 +35,7 @@ IMAGES = {
     "tasse": (24779, "Tasse et soucoupe de Sèvres au fond bleu céleste et putti en médaillon", "Porcelaine de Sèvres : tasse et soucoupe du XVIIIe siècle"),
     "candelabres": (73139, "Paire de candélabres en bronze patiné, aigles et chaînettes, vers 1880", "Paire de candélabres en bronze patiné"),
     "secretaire": (121777, "Cabinet sur piètement en acajou, XVIIIe siècle, galerie de laiton ajourée", "Cabinet sur piètement du XVIIIe siècle"),
-    "fourrure": (72190, "Vieil homme à la toque de fourrure, peinture hollandaise du XVIIe siècle, vers 1655", "Fourrure ancienne : toque de fourrure dans un portrait hollandais du XVIIe siècle"),
+    "fourrure": (72190, "Manteau de vison ancien, grand col et bas à bandes de fourrure, années 1950", "Fourrure ancienne : manteau de vison des années 1950"),  # photo Wikimedia Commons (domaine public), placée dans scripts/.cache/fourrure.jpg
     "broche-noeud": (119665, "Broche ancienne en forme de nœud, émaux, perle et pierres, France", "Bijou ancien : broche nœud ornée d’émaux et d’une perle"),
     "camee-pendentif": (38846, "Pendentif broche camée ancien, profil casqué en relief, monture ciselée, Italie, vers 1860", "Bijou ancien : pendentif broche camée du XIXe siècle"),
     "camee-coquille": (73173, "Broche camée ancienne sculptée dans un coquillage, char attelé, XIXe siècle", "Bijou ancien : broche camée sur coquillage"),

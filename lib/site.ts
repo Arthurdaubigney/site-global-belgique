@@ -48,26 +48,16 @@ export const NAV = [
 ];
 
 /** Menu principal : les trois régions sont regroupées dans un seul point « Régions ». */
-/** Sous-menu « Expertise » : fourrures et bijoux anciens en font partie. */
-export const NAV_EXPERTISE = [
-  { href: '/expertise-estimation/', label: 'Notre démarche d’expertise' },
-  { href: '/fourrures/', label: 'Fourrures' },
-  { href: '/bijoux-anciens/', label: 'Bijoux anciens' },
-  { href: '/collections/', label: 'Tableaux, mobilier, objets d’art' },
-];
-
-/** Liens à plat (pied de page). */
+/** Menu principal (les régions forment un sous-menu à part, dans le Header). */
 export const NAV_MAIN = [
   { href: '/expertise-estimation/', label: 'Expertise' },
-  { href: '/fourrures/', label: 'Fourrures' },
-  { href: '/bijoux-anciens/', label: 'Bijoux anciens' },
+  { href: '/collections/', label: 'Collections' },
   { href: '/rachat-succession/', label: 'Rachat & succession' },
   { href: '/la-maison/', label: 'La Maison' },
 ];
 
 /** Liens secondaires (pied de page). */
 export const NAV_MORE = [
-  { href: '/collections/', label: 'Collections' },
   { href: '/guides/', label: 'Guides' },
   { href: '/estimation-antiquites/', label: 'Carte des villes' },
 ];
