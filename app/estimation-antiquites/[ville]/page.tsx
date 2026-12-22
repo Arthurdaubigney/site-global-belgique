@@ -19,7 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
   const c = cityBySlug((await params).ville);
   if (!c) return {};
   return pageMetadata({
-    title: `Estimation antiquités, fourrures et bijoux ${c.where}`,
+    title:
+      `Estimation antiquités, fourrures et bijoux ${c.where}`.length <= 62
+        ? `Estimation antiquités, fourrures et bijoux ${c.where}`
+        : `Estimation antiquités et fourrures ${c.where}`,
     description: `Nous nous déplaçons ${c.where} pour estimer et racheter antiquités, tableaux, fourrures et bijoux anciens. Estimation gratuite à domicile.`,
     path: `/estimation-antiquites/${c.slug}/`,
   });
@@ -55,8 +58,7 @@ export default async function Page({ params }: { params: Promise<{ ville: string
             <div className="prose">
               <p>{c.note}</p>
               <p>
-                Nous n’avons pas de boutique ni de bureau {c.where} : nous nous déplaçons à votre domicile ({c.province},{' '}
-                {region.name}), sur rendez-vous. Vous n’avez rien à transporter.
+                Nous n’avons pas de boutique ni de bureau {c.where} : nous nous déplaçons à votre domicile ({c.region === 'bruxelles' ? c.province : `${c.province}, ${region.name}`}), sur rendez-vous. Vous n’avez rien à transporter.
               </p>
             </div>
             <div className="actions">

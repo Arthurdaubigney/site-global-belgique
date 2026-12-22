@@ -150,6 +150,70 @@ export const GUIDES: Guide[] = [
       { href: '/estimation-antiquites/', label: 'Villes où nous nous déplaçons' },
     ],
   },
+  {
+    slug: 'salle-des-ventes-ou-rachat',
+    title: 'Salle des ventes, antiquaire ou rachat à domicile : que choisir ?',
+    metaTitle: 'Salle des ventes ou rachat d’antiquités : que choisir ?',
+    description:
+      'Vendre des antiquités, fourrures ou bijoux anciens en Belgique : salle des ventes, antiquaire ou rachat à domicile. Avantages, délais et points de vigilance.',
+    lede: 'Plusieurs voies existent pour vendre un objet ancien en Belgique. Chacune a ses atouts et ses contraintes : voici comment s’y retrouver.',
+    date: '2026-12-21',
+    sections: [
+      {
+        h: 'La salle des ventes',
+        p: ['Elle met votre objet en concurrence entre plusieurs acheteurs, mais demande du temps : dépôt, catalogue, vacation, puis règlement après la vente. Des frais s’appliquent, et un objet peut ne pas trouver preneur.'],
+      },
+      {
+        h: 'L’antiquaire ou le brocanteur',
+        p: ['Il peut racheter directement une pièce qui correspond à sa clientèle, souvent dans sa spécialité. Il faut alors se déplacer avec l’objet ou lui envoyer des photographies.'],
+      },
+      {
+        h: 'Le rachat à domicile',
+        p: ['Nous nous déplaçons chez vous, à Bruxelles, en Wallonie ou en Flandre, nous examinons les objets sur place et vous proposons une estimation gratuite, puis une offre de rachat si vous le souhaitez. Vous restez libre de refuser. Le paiement se fait par virement bancaire.'],
+      },
+      {
+        h: 'Quelques réflexes avant de vendre',
+        p: ['Quelle que soit la voie choisie, ces précautions évitent les mauvaises surprises.'],
+        list: ['Faire estimer l’objet avant toute décision', 'Comparer deux avis si l’objet semble important', 'Ne pas nettoyer ni restaurer soi-même', 'Conserver factures, certificats et écrins', 'Exiger un paiement traçable : virement bancaire'],
+      },
+    ],
+    related: [
+      { href: '/rachat-succession/', label: 'Estimation et rachat à domicile' },
+      { href: '/estimation-antiquites/', label: 'Villes où nous nous déplaçons' },
+    ],
+  },
+  {
+    slug: 'succession-belgique-inventaire-objets',
+    title: 'Succession en Belgique : inventaire et estimation des objets',
+    metaTitle: 'Succession en Belgique : inventaire des objets d’art',
+    description:
+      'Succession en Belgique : comment inventorier et faire estimer meubles, tableaux, bijoux anciens et fourrures avant le notaire. Étapes simples, sans engagement.',
+    lede: 'Dans une succession, les objets de la maison doivent souvent être inventoriés et évalués. Voici comment préparer cette étape, en lien avec le notaire.',
+    date: '2026-12-21',
+    sections: [
+      {
+        h: 'Le rôle du notaire',
+        p: ['C’est le notaire qui règle la succession et qui encadre le partage entre héritiers. Nous n’intervenons pas sur ces aspects juridiques : nous estimons les objets et pouvons proposer leur rachat.'],
+      },
+      {
+        h: 'Pourquoi faire estimer les objets',
+        p: ['Une estimation écrite des meubles, tableaux, bijoux anciens, fourrures et objets d’art donne un repère partagé à tous les héritiers. Elle évite de vendre trop vite ou de jeter des pièces de valeur.'],
+      },
+      {
+        h: 'Préparer la visite',
+        p: ['Rassemblez les objets ou photographiez-les pièce par pièce, notez les dimensions des meubles et des tableaux et retrouvez les documents éventuels : factures, certificats, écrins.'],
+        list: ['Photographier chaque pièce et les marques ou signatures', 'Regrouper les bijoux et les fourrures', 'Ne pas nettoyer ni déplacer les pièces fragiles', 'Prévenir les autres héritiers de la visite'],
+      },
+      {
+        h: 'Estimation puis rachat, si vous le souhaitez',
+        p: ['Nous nous déplaçons à domicile dans toute la Belgique, du Brabant wallon à la Flandre. L’estimation est gratuite et sans engagement. Si vous décidez de vendre tout ou partie des objets, le paiement se fait par virement bancaire.'],
+      },
+    ],
+    related: [
+      { href: '/rachat-succession/', label: 'Estimation et rachat lors d’une succession' },
+      { href: '/guides/succession-fourrures-bijoux-meubles/', label: 'Succession : fourrures, bijoux et meubles' },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);

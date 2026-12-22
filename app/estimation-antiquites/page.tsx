@@ -31,7 +31,7 @@ export default function Page() {
           <div className="sec-head">
             <h2 id="liste-title">Toutes les villes où nous nous déplaçons</h2>
           </div>
-          <CityLinks />
+          <CityLinks all />
           <ul className="chips chips--links" style={{ marginTop: 'var(--s6)' }} aria-label="Régions">
             {REGIONS.map((r) => (
               <li key={r.slug}>

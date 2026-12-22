@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CITIES } from '@/lib/cities';
+import { CITIES, MAP_ONLY } from '@/lib/cities';
 import { BELGIUM_PATH, MAP_VIEW } from '@/lib/belgium-map';
 
 /**
@@ -22,7 +22,7 @@ export default function BelgiumMap({ className = '' }: { className?: string }) {
           </radialGradient>
         </defs>
         <path d={BELGIUM_PATH} className="bmap__land" fill="url(#bmap-fill)" />
-        {CITIES.map((c) => {
+        {MAP_ONLY.map((c) => {
           const dx = c.label === 'r' ? 15 : c.label === 'l' ? -15 : 0;
           const dy = c.label === 't' ? -17 : c.label === 'b' ? 28 : 7;
           const anchor = c.label === 'r' ? 'start' : c.label === 'l' ? 'end' : 'middle';
@@ -36,7 +36,7 @@ export default function BelgiumMap({ className = '' }: { className?: string }) {
               <title>{`Estimation d’antiquités ${c.where}`}</title>
               <circle cx={c.x} cy={c.y} r="17" className="bmap__halo" />
               <circle cx={c.x} cy={c.y} r="7.5" className="bmap__dot" />
-              <text x={c.x + dx} y={c.y + dy} textAnchor={anchor} className="bmap__label">
+              <text x={(c.x ?? 0) + dx} y={(c.y ?? 0) + dy} textAnchor={anchor} className="bmap__label">
                 {c.name}
               </text>
             </Link>
@@ -48,10 +48,11 @@ export default function BelgiumMap({ className = '' }: { className?: string }) {
 }
 
 /** Liste de liens complète (accessible, indexable) sous la carte. */
-export function CityLinks({ className = '' }: { className?: string }) {
+export function CityLinks({ className = '', all = false }: { className?: string; all?: boolean }) {
+  const list = all ? CITIES : MAP_ONLY;
   return (
     <ul className={`chips chips--links ${className}`} aria-label="Villes où nous nous déplaçons">
-      {CITIES.map((c) => (
+      {list.map((c) => (
         <li key={c.slug}>
           <Link href={`/estimation-antiquites/${c.slug}/`}>{c.name}</Link>
         </li>

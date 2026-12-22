@@ -45,11 +45,43 @@ const C: Omit<City, 'x' | 'y'>[] = [
   { slug: 'bastogne', name: 'Bastogne', where: 'à Bastogne', region: 'wallonie', province: 'Province de Luxembourg', nearby: ['Houffalize', 'Vaux-sur-Sûre', 'Neufchâteau', 'Libramont', 'Vielsalm', 'Sainte-Ode'], note: 'Des Ardennes à la Haute-Ardenne, nous nous déplaçons chez vous sur rendez-vous.', label: 'r' },
 ];
 
-export const CITIES: (City & { x: number; y: number })[] = C.map((c) => {
+
+const BXL = 'Région de Bruxelles-Capitale';
+/** Communes et villes sans point sur la carte : pages locales pour la recherche « estimation + ville ». */
+const EXTRA: Omit<City, 'x' | 'y'>[] = [
+  { slug: 'uccle', name: 'Uccle', where: 'à Uccle', region: 'bruxelles', province: BXL, nearby: ['Carloo', 'Calevoet', 'Stalle', 'Fort-Jaco', 'Saint-Job', 'Observatoire'], note: 'Commune résidentielle du sud de Bruxelles, avec ses maisons de maître et ses villas : nous venons chez vous.', label: 'r' },
+  { slug: 'ixelles', name: 'Ixelles', where: 'à Ixelles', region: 'bruxelles', province: BXL, nearby: ['Avenue Louise', 'Flagey', 'Châtelain', 'Matonge', 'Étangs d’Ixelles', 'Cimetière d’Ixelles'], note: 'Appartements d’avenue et maisons de maître des quartiers d’Ixelles : nous nous déplaçons à domicile.', label: 'r' },
+  { slug: 'etterbeek', name: 'Etterbeek', where: 'à Etterbeek', region: 'bruxelles', province: BXL, nearby: ['Cinquantenaire', 'Jourdan', 'Merode', 'Schuman', 'Montgomery'], note: 'Maisons de maître et appartements proches du Cinquantenaire : estimation à domicile sur rendez-vous.', label: 'r' },
+  { slug: 'woluwe-saint-pierre', name: 'Woluwe-Saint-Pierre', where: 'à Woluwe-Saint-Pierre', region: 'bruxelles', province: BXL, nearby: ['Stockel', 'Montgomery', 'Georges Henri', 'Parc de Woluwe', 'Kapelleveld'], note: 'Avenues résidentielles et villas : nous estimons fourrures, bijoux anciens, tableaux et mobilier chez vous.', label: 'r' },
+  { slug: 'woluwe-saint-lambert', name: 'Woluwe-Saint-Lambert', where: 'à Woluwe-Saint-Lambert', region: 'bruxelles', province: BXL, nearby: ['Roodebeek', 'Tomberg', 'Mellaerts', 'Alma', 'Parc Malou'], note: 'Maisons et appartements de la commune : estimation et rachat à domicile.', label: 'r' },
+  { slug: 'saint-gilles', name: 'Saint-Gilles', where: 'à Saint-Gilles', region: 'bruxelles', province: BXL, nearby: ['Parvis de Saint-Gilles', 'Barrière', 'Altitude Cent', 'Hôtel de Ville', 'Porte de Hal'], note: 'Maisons Art nouveau et maisons de maître : nous venons estimer vos objets à domicile.', label: 'r' },
+  { slug: 'schaerbeek', name: 'Schaerbeek', where: 'à Schaerbeek', region: 'bruxelles', province: BXL, nearby: ['Square Ambiorix', 'Square Marie-Louise', 'Helmet', 'Josaphat', 'Colignon'], note: 'Hôtels de maître et maisons Art nouveau autour des squares : estimation à domicile.', label: 'r' },
+  { slug: 'forest', name: 'Forest', where: 'à Forest', region: 'bruxelles', province: BXL, nearby: ['Saint-Denis', 'Wiels', 'Altitude Cent', 'Van Volxem', 'Duden'], note: 'Maisons et appartements de la commune : nous nous déplaçons chez vous, sur rendez-vous.', label: 'r' },
+  { slug: 'auderghem', name: 'Auderghem', where: 'à Auderghem', region: 'bruxelles', province: BXL, nearby: ['Oudergem', 'Rouge-Cloître', 'Delta', 'Transvaal', 'Forêt de Soignes'], note: 'Commune verte en lisière de la forêt de Soignes : estimation et rachat à domicile.', label: 'r' },
+  { slug: 'watermael-boitsfort', name: 'Watermael-Boitsfort', where: 'à Watermael-Boitsfort', region: 'bruxelles', province: BXL, nearby: ['Boitsfort', 'Watermael', 'Étangs', 'Cité-jardin', 'Forêt de Soignes'], note: 'Villas et maisons au bord de la forêt de Soignes : nous venons les estimer chez vous.', label: 'r' },
+  { slug: 'anderlecht', name: 'Anderlecht', where: 'à Anderlecht', region: 'bruxelles', province: BXL, nearby: ['Cureghem', 'Neerpede', 'Scheut', 'Veeweyde', 'Clemenceau'], note: 'Maisons de ville et logements de la commune : estimation à domicile sur rendez-vous.', label: 'r' },
+  { slug: 'jette', name: 'Jette', where: 'à Jette', region: 'bruxelles', province: BXL, nearby: ['Heymbosch', 'Miroir', 'Basilique', 'Wolvendael', 'Esseghem'], note: 'Commune résidentielle du nord-ouest de Bruxelles : nous nous déplaçons chez vous.', label: 'r' },
+  { slug: 'huy', name: 'Huy', where: 'à Huy', region: 'wallonie', province: 'Province de Liège', nearby: ['Amay', 'Tihange', 'Ben-Ahin', 'Wanze', 'Modave', 'Marchin'], note: 'Au bord de la Meuse, entre Liège et Namur : estimation et rachat à domicile.', label: 'r' },
+  { slug: 'mouscron', name: 'Mouscron', where: 'à Mouscron', region: 'wallonie', province: 'Province de Hainaut', nearby: ['Luingne', 'Herseaux', 'Dottignies', 'Estaimpuis', 'Comines-Warneton'], note: 'À la frontière de la Flandre et de la France : nous nous déplaçons dans toute la région de Mouscron.', label: 'r' },
+  { slug: 'ath', name: 'Ath', where: 'à Ath', region: 'wallonie', province: 'Province de Hainaut', nearby: ['Lessines', 'Enghien', 'Silly', 'Chièvres', 'Beloeil', 'Leuze-en-Hainaut'], note: 'Maisons de ville et propriétés de la Wallonie picarde : estimation à domicile.', label: 'r' },
+  { slug: 'soignies', name: 'Soignies', where: 'à Soignies', region: 'wallonie', province: 'Province de Hainaut', nearby: ['Braine-le-Comte', 'Le Rœulx', 'Enghien', 'Écaussinnes', 'Neufvilles'], note: 'Maisons et demeures du Hainaut : nous venons chez vous, sur rendez-vous.', label: 'r' },
+  { slug: 'louvain-la-neuve', name: 'Louvain-la-Neuve', where: 'à Louvain-la-Neuve', region: 'wallonie', province: 'Province du Brabant wallon', nearby: ['Ottignies', 'Wavre', 'Court-Saint-Étienne', 'Grez-Doiceau', 'Chaumont-Gistoux', 'Mont-Saint-Guibert'], note: 'Ottignies-Louvain-la-Neuve et ses environs : estimation et rachat à domicile.', label: 'r' },
+  { slug: 'marche-en-famenne', name: 'Marche-en-Famenne', where: 'à Marche-en-Famenne', region: 'wallonie', province: 'Province de Luxembourg', nearby: ['Rochefort', 'Durbuy', 'Hotton', 'Barvaux', 'La Roche-en-Ardenne', 'Ciney'], note: 'Au cœur de la Famenne et de l’Ardenne : nous nous déplaçons dans toute la région.', label: 'r' },
+  { slug: 'braine-l-alleud', name: 'Braine-l’Alleud', where: 'à Braine-l’Alleud', region: 'wallonie', province: 'Province du Brabant wallon', nearby: ['Waterloo', 'Lasne', 'Nivelles', 'Rhode-Saint-Genèse', 'Ittre', 'Genval'], note: 'Villas et maisons du Brabant wallon, au sud de Bruxelles : estimation à domicile.', label: 'r' },
+  { slug: 'gembloux', name: 'Gembloux', where: 'à Gembloux', region: 'wallonie', province: 'Province de Namur', nearby: ['Sombreffe', 'Éghezée', 'Perwez', 'Jodoigne', 'Walhain', 'Fleurus'], note: 'Entre Bruxelles et Namur : nous nous déplaçons à domicile à Gembloux et dans la région.', label: 'r' },
+  { slug: 'virton', name: 'Virton', where: 'à Virton', region: 'wallonie', province: 'Province de Luxembourg', nearby: ['Saint-Léger', 'Florenville', 'Étalle', 'Musson', 'Rouvroy', 'Arlon'], note: 'En Gaume, dans le sud de la province de Luxembourg : estimation et rachat à domicile.', label: 'r' },
+  { slug: 'binche', name: 'Binche', where: 'à Binche', region: 'wallonie', province: 'Province de Hainaut', nearby: ['Morlanwelz', 'La Louvière', 'Merbes-le-Château', 'Estinnes', 'Anderlues'], note: 'Maisons et demeures du Centre et de la région binchoise : nous venons chez vous.', label: 'r' },
+];
+
+export type PlacedCity = City & { x?: number; y?: number };
+
+/** Toutes les pages villes ; celles qui ont un point sur la carte portent x et y. */
+export const CITIES: PlacedCity[] = [...C, ...EXTRA].map((c) => {
   const m = MAP_CITIES.find((p) => p.name === c.name);
-  if (!m) throw new Error(`Ville absente de la carte : ${c.name}`);
-  return { ...c, x: m.x, y: m.y };
+  return m ? { ...c, x: m.x, y: m.y } : c;
 });
+/** Villes affichées sur la carte. */
+export const MAP_ONLY = CITIES.filter((c) => c.x !== undefined);
 
 export const cityBySlug = (slug: string) => CITIES.find((c) => c.slug === slug);
 export const citiesOf = (region: Region['slug']) => CITIES.filter((c) => c.region === region);

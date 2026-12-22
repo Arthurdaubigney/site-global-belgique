@@ -29,8 +29,8 @@ On peut aussi passer `url` ou `formId` directement : `<TallyForm formId="wMxAbC"
 | Fourrures | `/fourrures/` | rachat manteau de fourrure, estimation fourrure, vison, astrakan, vintage |
 | Bijoux anciens | `/bijoux-anciens/` | bijoux anciens, vintage, Art déco, broches, camées (sans mention de métal) |
 | Collections | `/collections/` | tableaux anciens, mobilier, argenterie, horlogerie, porcelaine |
-| Villes (carte + 25 pages) | `/estimation-antiquites/` et `/estimation-antiquites/<ville>/` | référencement local : « estimation … à Namur », etc. Données dans `lib/cities.ts` |
-| Guides (4 articles) | `/guides/` et `/guides/<slug>/` | longue traîne : vendre un manteau de fourrure, bijou ancien ou vintage, succession… Données dans `lib/guides.ts` |
+| Villes (carte + 44 pages : 25 sur la carte, 12 communes bruxelloises et villes wallonnes) | `/estimation-antiquites/` et `/estimation-antiquites/<ville>/` | référencement local : « estimation … à Namur », etc. Données dans `lib/cities.ts` |
+| Guides (6 articles) | `/guides/` et `/guides/<slug>/` | longue traîne : vendre un manteau de fourrure, bijou ancien ou vintage, succession… Données dans `lib/guides.ts` |
 | Bruxelles / Wallonie / Flandre | `/bruxelles/` `/wallonie/` `/flandre/` | antiquaire par région et par grande ville |
 | La Maison | `/la-maison/` | confiance, méthode |
 | Contact | `/contact/` | formulaire Tally |
